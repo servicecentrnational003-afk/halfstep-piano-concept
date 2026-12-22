@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halfstep, piano tuning and repair in Brooklyn (concept)</title>
+<meta name="description" content="Tune a piano string by ear in your browser, see what is wrong with yours, and get a price before anyone visits. Concept site by SFX Studio.">
+<meta property="og:title" content="This A is 31 cents flat. Fix it.">
+<meta property="og:description" content="Concept site for a Brooklyn piano tuner. You tune the first string yourself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://servicecentrnational003-afk.github.io/halfstep-piano-concept/">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/halfstep-piano-concept/promo/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1e5b45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="title">
+  <header class="top">
+    <a class="logo" href="#top">Halfstep</a>
+    <nav aria-label="Main">
+      <a href="#repairs">Repairs</a>
+      <a href="#price">Prices</a>
+      <a class="nav-book" href="#book">Book a visit</a>
+    </nav>
+  </header>
+
+  <h1 id="title" class="beat"><span class="ln" id="l1" data-t="This A is 31 cents flat.">This A is 31 cents flat.</span><span class="ln" id="l2" data-t="Fix it.">Fix it.</span></h1>
+
+  <div class="rig">
+    <canvas id="strings" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-light" id="strike" type="button">Play the A</button>
+    <div class="lever">
+      <label for="lever">Turn the lever until the wobble stops</label>
+      <input id="lever" type="range" min="-31" max="12" step="0.1" value="-31" aria-describedby="beats">
+    </div>
+    <p class="beats" id="beats"><b id="beatsN">7.8</b> wobbles a second</p>
+  </div>
+  <p class="won" id="won" role="status"></p>
+
+  <div class="board">
+    <div class="board-bar">
+      <fieldset class="seg" id="state">
+        <legend class="vh">Condition of the piano</legend>
+        <label><input type="radio" name="state" value="found" checked><span>As we found it</span></label>
+        <label><input type="radio" name="state" value="tuned"><span>After tuning</span></label>
+      </fieldset>
+      <button class="btn btn-line" id="bach" type="button">Play four bars of Bach</button>
+    </div>
+    <div class="felt" aria-hidden="true"></div>
+    <div class="keys" id="keys" role="group" aria-label="Piano keyboard"></div>
+  </div>
+</section>
+
+<img class="room" src="img/tuner.jpg" width="1536" height="1024" alt="A tuner leans into an open upright piano beside an apartment window, one hand on the tuning lever and one on the keys">
+<section class="intro wrap">
+  <p class="big">A piano has about 230 strings. Steam heat in January and wet air in July pull on every one of them, so a piano nobody plays goes out of tune too.</p>
+  <p class="side">Halfstep tunes and repairs uprights and grands in Brooklyn apartments, schools and churches. One person, one van, and a price you see before the visit.</p>
+</section>
+
+<section class="repairs" id="repairs" aria-labelledby="rep-h">
+  <div class="wrap rep-grid">
+    <div class="rep-copy">
+      <h2 id="rep-h">What is yours doing?</h2>
+      <div class="symptoms" id="symptoms" role="radiogroup" aria-labelledby="rep-h"></div>
+      <div class="diag" id="diag" aria-live="polite"></div>
+    </div>
+    <figure class="action">
+      <svg id="action" viewBox="0 0 640 500" role="img" aria-label="Side view of one upright piano key and the parts it moves">
+        <g data-part="string"><path class="hit" d="M572 10V490"/><path class="wire" id="wire" d="M572 10Q572 250 572 490"/></g>
+        <path class="frame" d="M588 0h52v500h-52z"/>
+        <path class="rail" d="M512 318h30v22h-30zM548 392h24v24h-24z"/>
+        <g data-part="damper" class="mv" id="p-damper">
+          <path class="metal" d="M534 330L543 214" fill="none"/>
+          <path class="wood" d="M526 318h16v52h-16z"/>
+          <path class="wood" d="M534 186h16v48h-16z"/><path class="wool" d="M550 182h20v56l-20-6z"/>
+        </g>
+        <g data-part="hammer" class="mv" id="p-hammer">
+          <path class="wood" d="M494 104h12v190h-12z"/>
+          <path class="wood" d="M480 286h40l-4 40h-28l-14-16z"/>
+          <path class="wood" d="M474 84h52v26h-52z"/>
+          <path class="wool" d="M508 74c34 0 62 10 62 23s-28 23-62 23l-10-10V84z"/>
+          <path class="redfelt" d="M480 300h12v24h-10z"/>
+        </g>
+        <g data-part="jack" class="mv" id="p-wip">
+          <path class="wood" d="M398 384h162v18H420z"/>
+          <path class="wood" d="M462 384l14-62h12l-6 62z"/>
+          <path class="wood" d="M462 372h-26v12h26z"/>
+          <path class="greenfelt" d="M398 402h36v7h-36z"/>
+        </g>
+        <g data-part="key" class="mv" id="p-key">
+          <path class="wood" d="M24 432h412v28H24z"/>
+          <path class="ivory" d="M18 424h196v9H26v22h-8z"/>
+          <path class="metal" d="M416 432v-20" fill="none"/>
+          <circle class="metal-dot" cx="416" cy="411" r="6"/>
+        </g>
+        <path class="metal" d="M262 418v62" fill="none"/>
+        <path class="greenfelt" d="M244 460h36v8h-36zM40 480h36v6H40z"/>
+        <path class="bed" d="M0 486h588v14H0z"/><path class="bed" d="M250 468h24v18h-24z"/>
+      </svg>
+      <figcaption><button class="btn btn-dark" id="press" type="button">Press the key</button><span>Side view of one key in an upright. There are 87 more behind it.</span></figcaption>
+    </figure>
+  </div>
+  <figure class="wrap felts">
+    <div class="cmp" id="cmp">
+      <img src="img/hammers-after.jpg" width="1536" height="1024" loading="lazy" alt="The same hammers reshaped, with smooth rounded felt">
+      <img class="old" src="img/hammers-before.jpg" width="1536" height="1024" loading="lazy" alt="Worn piano hammers with deep string grooves cut into the felt">
+      <input type="range" min="0" max="100" value="50" aria-label="Slide between worn and reshaped hammers">
+    </div>
+    <figcaption><h3>Same hammers, before and after voicing</h3><p>Those grooves are cut by the strings, one note at a time, over decades. Drag across to see the felt once it is reshaped.</p></figcaption>
+  </figure>
+</section>
+
+<section class="price wrap" id="price" aria-labelledby="price-h">
+  <h2 id="price-h">Work out the price</h2>
+  <form class="quote" id="quote">
+    <div class="q-fields">
+      <fieldset><legend>What kind of piano?</legend><div class="opts">
+        <label><input type="radio" name="kind" value="upright" checked><span>Upright</span></label>
+        <label><input type="radio" name="kind" value="grand"><span>Grand</span></label></div></fieldset>
+      <fieldset><legend>When was it last tuned?</legend><div class="opts">
+        <label><input type="radio" name="last" value="1" checked><span>Within a year</span></label>
+        <label><input type="radio" name="last" value="5"><span>1 to 5 years ago</span></label>
+        <label><input type="radio" name="last" value="9"><span>Longer, or no idea</span></label></div></fieldset>
+      <fieldset><legend>Anything to repair?</legend><div class="opts col" id="fixes"></div></fieldset>
+    </div>
+    <div class="bill" aria-live="polite">
+      <table><caption class="vh">Your estimate</caption><tbody id="lines"></tbody>
+      <tfoot><tr><th scope="row">Total</th><td id="total"></td></tr></tfoot></table>
+      <p id="time"></p>
+      <a class="btn btn-red" href="#book">Choose a day</a>
+    </div>
+  </form>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="wrap book-grid"><div>
+    <h2 id="book-h">Book a visit</h2>
+    <p class="lede">The van does one part of Brooklyn a day, so your neighborhood decides the weekday.</p>
+    <form id="bookform" novalidate>
+      <div class="field"><label for="hood">Neighborhood</label><select id="hood" name="hood"><option value="">Choose yours</option></select><p class="err" id="hood-e"></p></div>
+      <fieldset class="days" aria-describedby="slot-e"><legend>Day and arrival time</legend><div id="days"><p class="empty">Pick a neighborhood to see the next open visits.</p></div><p class="err" id="slot-e"></p></fieldset>
+      <div class="two">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"><p class="err" id="name-e"></p></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false"><p class="err" id="email-e"></p></div>
+      </div>
+      <button class="btn btn-light" type="submit">Book this visit</button>
+    </form>
+    <div id="done" class="done" tabindex="-1" hidden></div>
+  </div><img src="img/pins.jpg" width="1024" height="1536" loading="lazy" alt="A tuning lever seated on one of the rows of steel tuning pins in a bronze-colored iron plate"></div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <p>Halfstep is a fictional business. Prices are examples and the booking form sends nothing. The piano sound is synthesized in your browser, and the photos are AI-generated.</p>
+  <p>Design and code: SFX Studio</p>
+</footer>
+<script src="js/piano.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

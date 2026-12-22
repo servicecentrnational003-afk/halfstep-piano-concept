@@ -1,0 +1,6 @@
+Halfstep: концепт сайта для настройщика пианино из Бруклина. Первую струну настраиваете вы: крутите рычаг, пока звук не перестанет дрожать. Заголовок дрожит вместе с ней.
+
+A concept site for a Brooklyn piano tuner. You tune the first string yourself: turn the lever until the wobble stops. The headline wobbles with it.
+
+Попробуйте на слух / Try it by ear:
+https://servicecentrnational003-afk.github.io/halfstep-piano-concept/
